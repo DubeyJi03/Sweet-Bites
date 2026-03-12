@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import RazorpayButton from "./RazorpayButton";
 import { useDispatch, useSelector } from "react-redux";
 import { createCheckout, payCheckout, finalizeCheckout } from "../../redux/slices/checkoutSlice";
-import { clearCart } from "../../redux/slices/cartSlice";
+import { clearCart, clearCartError } from "../../redux/slices/cartSlice";
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -23,6 +23,12 @@ const Checkout = () => {
     country: "",
     phone: "",
   });
+
+  useEffect(() => {
+    // Clear any stale cart errors (e.g. from a previously failed merge)
+    // so they don't block the checkout page
+    dispatch(clearCartError());
+  }, [dispatch]);
 
   useEffect(() => {
     if (cart && cart.products && cart.products.length === 0 && !checkoutState) {
@@ -97,7 +103,6 @@ const Checkout = () => {
   */
 
   if (loading) return <p>Loading cart...</p>;
-  if (error) return <p>Error loading cart: {error}</p>;
   if (!cart || !cart.products || cart.products.length === 0) {
     return <p>Your cart is empty. Please add items to cart before checkout.</p>;
   }

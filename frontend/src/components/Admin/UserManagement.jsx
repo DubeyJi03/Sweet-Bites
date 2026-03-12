@@ -20,11 +20,6 @@ const UserManagement = () => {
     }
   }, [user, navigate, dispatch]);
 
-  useEffect(() => {
-    if(user && user.role === "admin") {
-      dispatch(fetchUsers());
-    }
-  }, [user, dispatch]);
 
   const [formData, setFormData] = useState({
     name: "",

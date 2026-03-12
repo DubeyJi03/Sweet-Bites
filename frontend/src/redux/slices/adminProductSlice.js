@@ -2,7 +2,8 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
 const API_URL = `${import.meta.env.VITE_BACKEND_URL}`;
-const USER_TOKEN = `Bearer ${localStorage.getItem("userToken")}`;
+// ⚠️ Token must be read inside each thunk (not at module load time)
+const getToken = () => `Bearer ${localStorage.getItem("userToken")}`;
 
 // Fetch all admin products
 export const fetchAdminProducts = createAsyncThunk(
@@ -10,7 +11,7 @@ export const fetchAdminProducts = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const response = await axios.get(`${API_URL}/api/admin/products`, {
-        headers: { Authorization: USER_TOKEN },
+        headers: { Authorization: getToken() },
       });
       return response.data;
     } catch (error) {
@@ -25,7 +26,7 @@ export const createAdminProduct = createAsyncThunk(
   async (productData, { rejectWithValue }) => {
     try {
       const response = await axios.post(`${API_URL}/api/admin/products`, productData, {
-        headers: { Authorization: USER_TOKEN },
+        headers: { Authorization: getToken() },
       });
       return response.data;
     } catch (error) {
@@ -40,7 +41,7 @@ export const updateAdminProduct = createAsyncThunk(
   async ({ id, productData }, { rejectWithValue }) => {
     try {
       const response = await axios.put(`${API_URL}/api/admin/products/${id}`, productData, {
-        headers: { Authorization: USER_TOKEN },
+        headers: { Authorization: getToken() },
       });
       return response.data;
     } catch (error) {
@@ -54,8 +55,8 @@ export const deleteAdminProduct = createAsyncThunk(
   "adminProducts/deleteProduct",
   async (id, { rejectWithValue }) => {
     try {
-      await axios.delete(`${API_URL}/api/products/${id}`, {
-        headers: { Authorization: USER_TOKEN },
+      await axios.delete(`${API_URL}/api/admin/products/${id}`, {
+        headers: { Authorization: getToken() },
       });
       return id; // return deleted product id
     } catch (error) {

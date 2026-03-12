@@ -25,7 +25,7 @@ const Login = () => {
     useEffect(() => {
         if (user) {
             if (cart?.products.length > 0 && guestId) {
-                dispatch(mergeCart({ guestId, user })).then(() => {
+                dispatch(mergeCart({ guestId, userId: user._id })).then(() => {
                     navigate(isCheckoutRedirect ? "/checkout" : "/");
                 });
             } else {

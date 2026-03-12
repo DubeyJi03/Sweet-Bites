@@ -1,4 +1,4 @@
-import React, { use, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { fetchAllOrders, updateOrderStatus } from '../../redux/slices/adminOrderSlice';
@@ -22,8 +22,8 @@ const OrderManagement = () => {
     dispatch(updateOrderStatus({id: orderId, status}));
   }
 
-  if(loading) return <p>Loading...</p>
-  if (error) return <p>Loading...</p>
+  if(loading) return <p className="text-center py-8">Loading orders...</p>
+  if (error) return <p className="text-center py-8 text-red-500">Error: {error}</p>
 
   return (
     <div className='max-w-7xl mx-auto p-6'>

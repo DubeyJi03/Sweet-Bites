@@ -108,8 +108,8 @@ const adminSlice = createSlice({
       })
       // Update User
       .addCase(updateUser.fulfilled, (state, action) => {
-        const updatedUser = action.payload;
-        console.log(action.payload);
+        // Backend returns { message, user } — extract the user object
+        const updatedUser = action.payload.user || action.payload;
         const userIndex = state.users.findIndex(
           (user) => user._id === updatedUser._id
         );

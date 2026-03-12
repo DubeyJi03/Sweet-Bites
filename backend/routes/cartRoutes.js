@@ -256,7 +256,9 @@ router.post("/merge", protect, async (req, res) => {
         let userCart = await Cart.findOne({ user: userId });
 
         if (!guestCart) {
-            return res.status(404).json({ message: "Guest cart not found" });
+            // Guest cart not in DB (e.g. was only in localStorage) — return
+            // user's existing cart or an empty cart. This is not an error.
+            return res.status(200).json(userCart || { products: [], totalPrice: 0 });
         }
 
         if (!userCart) {

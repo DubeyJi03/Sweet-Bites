@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useParams } from "react-router-dom";
-import { fetchProductDetails, updateProduct } from "../../redux/slices/productsSlice";
+import { fetchProductDetails } from "../../redux/slices/productsSlice";
+import { updateAdminProduct } from "../../redux/slices/adminProductSlice";
 import axios from "axios";
 
 const EditProductPage = () => {
@@ -82,7 +83,15 @@ const EditProductPage = () => {
   // ✅ submit handler
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(updateProduct({ id, productData }));
+    dispatch(updateAdminProduct({ id, productData }))
+      .unwrap()
+      .then(() => {
+        navigate("/admin/products");
+      })
+      .catch((err) => {
+        console.error("Failed to update product:", err);
+        alert("Update failed: " + (err?.message || err));
+      });
     navigate("/admin/products");
   };
 

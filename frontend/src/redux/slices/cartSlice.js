@@ -117,6 +117,9 @@ const cartSlice = createSlice({
       state.cart = { products: [] };
       localStorage.removeItem("cart");
     },
+    clearCartError: (state) => {
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -192,12 +195,13 @@ const cartSlice = createSlice({
         state.cart = mergedCart;
         saveCartToStorage(mergedCart);
       })
-      .addCase(mergeCart.rejected, (state, action) => {
+      .addCase(mergeCart.rejected, (state) => {
         state.loading = false;
-        state.error = action.payload?.message || "Failed to merge cart";
+        // Merge failure is non-fatal — cart data from localStorage is still valid.
+        // Do NOT set error state here so Checkout page is not blocked.
       });
   },
 });
 
-export const { clearCart } = cartSlice.actions;
+export const { clearCart, clearCartError } = cartSlice.actions;
 export default cartSlice.reducer;
