@@ -2,6 +2,9 @@
 
 A modern e-commerce platform for ordering traditional Indian sweets and desserts.
 
+## Live
+[Live Link](https://sweet-bites-ashy.vercel.app/)
+
 ## Demo
 [Watch Demo Video](https://drive.google.com/file/d/1nDg3_sfI_RN-oyniVC1DFpObzPUGYgPv/view?usp=sharing)
 
