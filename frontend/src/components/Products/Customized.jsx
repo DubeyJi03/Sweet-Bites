@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FiChevronRight, FiChevronLeft } from 'react-icons/fi'
 import { Link } from 'react-router-dom'
 import axios from 'axios'
+import { resolveProductImage } from '../../utils/resolveProductImage'
 
 const Customized = () => {
   const scrollRef = useRef(null)
@@ -111,7 +112,7 @@ const [ourCustomized, setOurCustomized] = useState([]);
             className='min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative group rounded-xl overflow-hidden shadow-lg'
           >
             <img
-              src={product.images[0]?.url}
+              src={resolveProductImage(product.images[0]?.url)}
               alt={product.images[0]?.altText || product.name}
               className='w-full h-[500px] object-cover transform transition-transform duration-500 group-hover:scale-105'
             />

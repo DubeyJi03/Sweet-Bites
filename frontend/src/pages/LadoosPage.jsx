@@ -8,6 +8,7 @@ import { getProductsByCategory } from '../data/allProducts';
 import FilterSidebar from '../components/Products/FilterSidebar';
 import SortOptions from '../components/Products/SortOptions';
 import ProductGrid from '../components/Products/ProductGrid';
+import { resolveProductImage } from '../utils/resolveProductImage';
 
 const LadoosPage = () => {
   const [products, setProducts] = useState([]);
@@ -44,7 +45,7 @@ const LadoosPage = () => {
       const ladooProducts = getProductsByCategory('ladoos').map((product) => ({
         ...product,
         _id: product.id,
-        images: [{ url: product.images[0]?.url || '/images/placeholder.jpg' }],
+        images: [{ url: resolveProductImage(product.images[0]?.url) }],
         category: product.tags[0] || 'traditional',
       }));
 

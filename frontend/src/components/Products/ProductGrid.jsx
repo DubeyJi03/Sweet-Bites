@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { resolveProductImage } from '../../utils/resolveProductImage';
 
 const ProductGrid = ({ products, loading, error }) => {
   if (loading) return <p className="text-center py-10">Loading...</p>;
@@ -8,7 +9,7 @@ const ProductGrid = ({ products, loading, error }) => {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
       {products.map((product, index) => {
-        const imageUrl = product.images?.[0]?.url || '/placeholder.png';
+        const imageUrl = resolveProductImage(product.images?.[0]?.url);
         const imageAlt = product.images?.[0]?.altText || product.name;
 
         return (

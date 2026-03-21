@@ -7,6 +7,7 @@ import { IoFilter } from 'react-icons/io5';
 import { addToCart } from '../redux/slices/cartSlice';
 import { toast } from 'sonner';
 import { allProducts, getProductsByCategory } from '../data/allProducts';
+import { resolveProductImage } from '../utils/resolveProductImage';
 
 const AllSweetsPage = () => {
   const [products, setProducts] = useState([]);
@@ -31,7 +32,7 @@ const AllSweetsPage = () => {
       // Use data from allProducts.js - convert to display format
       const sweetsData = allProducts.map(product => ({
         ...product,
-        image: product.images[0]?.url || '/images/placeholder.jpg',
+        image: resolveProductImage(product.images[0]?.url),
         category: product.subcategory // Use subcategory for filtering
       }));
       

@@ -10,6 +10,7 @@ import {
   fetchSimilarProducts,
 } from "../../redux/slices/productsSlice";
 import { motion } from "framer-motion";
+import { resolveProductImage } from "../../utils/resolveProductImage";
 
 const ProductDetails = ({ productId }) => {
   const { id } = useParams();
@@ -129,6 +130,7 @@ const ProductDetails = ({ productId }) => {
   }
 
   const product = selectedProduct;
+  const mainImage = resolveProductImage(product.images?.[0]?.url);
 
   return (
     <motion.div
@@ -144,7 +146,7 @@ const ProductDetails = ({ productId }) => {
             {product.images?.map((image, index) => (
               <motion.img
                 key={image.url || index}
-                src={image.url}
+                src={resolveProductImage(image.url)}
                 alt={image.altText || `Thumbnail ${index}`}
                 whileHover={{ scale: 1.1, rotate: 2 }}
                 transition={{ type: "spring", stiffness: 200 }}
@@ -161,7 +163,7 @@ const ProductDetails = ({ productId }) => {
               transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
             >
               <motion.img
-                src={product.images?.[0]?.url}
+                src={mainImage}
                 alt="Main Product"
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
